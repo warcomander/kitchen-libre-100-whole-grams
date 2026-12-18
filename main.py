@@ -35,7 +35,12 @@ NOTES = [
 ]
 
 
+LAYER_GRAMS = {"top": 3 + 1 + 1, "heart": 5 + 3 + 1, "base": 2 + 2 + 1 + 1}
+
+
 def check_recipe(text):
+    assert LAYER_GRAMS == {"top": 5, "heart": 9, "base": 6}
+    assert sum(LAYER_GRAMS.values()) + 80 == 100
     assert 1 <= len(text) <= 800, len(text)
     lowered = text.lower()
     for note in NOTES:
